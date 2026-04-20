@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rimuhub - Visualizar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./assets/css/reset.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+
+  <!-- Mobile overlay -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa-regular fa-pen-to-square"
+            style="margin-right:var(--space-2);color:var(--color-primary)"></i>Editar Informação</h3>
+        <button class="btn-icon" id="closeEditBtn" aria-label="Fechar"><i
+            class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="editModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelEditBtn">Cancelar</button>
+        <button class="btn btn-primary" id="saveEditBtn"><i class="fa-solid fa-floppy-disk"></i>
+          Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <img src="./assets/img/favicon_io/favicon.ico" alt="" class="logo-icon">
+        <span class="logo-text">Rimuhub</span>
+      </div>
+      <nav class="sidebar-nav" role="navigation" aria-label="Principal">
+        <span class="nav-label">Navegação</span>
+        <a class="nav-item active" href="/" id="nav-view" role="button" tabindex="0">
+          <i class="fa-solid fa-table-cells-large"></i> Visualizar
+        </a>
+        <a class="nav-item" href="./assets/page/page-add.html" id="nav-add" role="button" tabindex="0">
+          <i class="fa-solid fa-plus"></i> Adicionar
+        </a>
+        <span class="nav-label" style="margin-top:var(--space-4)">Sistema</span>
+        <a class="nav-item" href="./assets/page/settings.html" id="nav-settings" role="button" tabindex="0">
+          <i class="fa-solid fa-gear"></i> Configurações
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div style="font-size:var(--text-xs);color:var(--color-text-faint);text-align:center;padding:var(--space-2)">
+          Rimuhub v1.1</div>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:var(--space-3)">
+          <button class="btn-icon mobile-menu-btn" id="mobileMenuButton" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <span class="topbar-title" id="pageTitle">Visualizar</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn-icon" id="themeToggle" data-theme-toggle aria-label="Alternar tema">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="./assets/page/page-add.html">
+            <i class="fa-solid fa-plus"></i> Adicionar
+          </a>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content" id="mainContent">
+        <div class="page active" id="page-view">
+          <div class="view-container">
+
+            <!-- Share Banner -->
+            <div class="share-banner">
+              <div
+                style="width:36px;height:36px;border-radius:var(--radius-md);background:var(--color-primary);display:flex;align-items:center;justify-content:center;color:white;flex-shrink:0">
+                <i class="fa-solid fa-share-nodes"></i>
+              </div>
+              <div class="share-banner-text">
+                <h4>Compartilhar coleção</h4>
+                <p>Gere um link para compartilhar sua coleção de sites com outras pessoas</p>
+              </div>
+              <div class="share-url-row">
+                <input class="share-url-input" type="text" id="shareUrlInput" readonly
+                  placeholder="Cole a URL da planilha nas configurações...">
+                <button class="btn btn-primary btn-sm" id="copyLinkBtn">
+                  <i class="fa-solid fa-copy"></i> Copiar Link
+                </button>
+              </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="view-toolbar">
+              <div class="view-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input class="form-input" type="search" id="searchInput" placeholder="Buscar por título ou descrição...">
+              </div>
+              <div style="display:flex;gap:var(--space-2);align-items:center">
+                <button class="btn btn-secondary btn-sm" id="refreshBtn">
+                  <i class="fa-solid fa-rotate"></i> Atualizar
+                </button>
+                <span id="itemCount" class="badge badge-muted">0 itens</span>
+              </div>
+            </div>
+
+            <!-- Folders -->
+            <div class="folders-section">
+              <div class="folders-header">
+                <h3><i class="fa-solid fa-folder" style="margin-right:var(--space-2)"></i>Categorias</h3>
+              </div>
+              <div class="folders-list" id="foldersList">
+                <span style="font-size:var(--text-xs);color:var(--color-text-faint)">Nenhuma categoria ainda</span>
+              </div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div id="cardsGrid" class="cards-grid">
+              <div class="empty-state" style="grid-column:1/-1">
+                <div class="empty-icon"><i class="fa-solid fa-database"></i></div>
+                <h3>Nenhum dado carregado</h3>
+                <p>Configure a URL da planilha nas Configurações para começar a visualizar</p>
+                <button class="btn btn-primary" onclick="showPage('settings')"><i class="fa-solid fa-gear"></i> Ir para
+                  Configurações</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+
+</html>

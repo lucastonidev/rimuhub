@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/page/settings.css">
+  <title>Rimuhub - Configurações</title>
+</head>
+
+<body>
+  <!-- Mobile overlay -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa-regular fa-pen-to-square"
+            style="margin-right:var(--space-2);color:var(--color-primary)"></i>Editar Informação</h3>
+        <button class="btn-icon" onclick="closeEditModal()" aria-label="Fechar"><i
+            class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="editModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeEditModal()">Cancelar</button>
+        <button class="btn btn-primary" id="saveEditBtn" onclick="saveEdit()"><i class="fa-solid fa-floppy-disk"></i>
+          Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <img src="../img/favicon_io/favicon.ico" alt="" class="logo-icon">
+        <span class="logo-text">Rimuhub</span>
+      </div>
+      <nav class="sidebar-nav" role="navigation" aria-label="Principal">
+        <span class="nav-label">Navegação</span>
+        <a class="nav-item" href="../../index.html" id="nav-view" role="button" tabindex="0">
+          <i class="fa-solid fa-table-cells-large"></i> Visualizar
+        </a>
+        <a class="nav-item" href="../page/page-add.html" id="nav-add" role="button" tabindex="0">
+          <i class="fa-solid fa-plus"></i> Adicionar
+        </a>
+        <span class="nav-label" style="margin-top:var(--space-4)">Sistema</span>
+        <a class="nav-item active" href="../page/settings.html" id="nav-settings" role="button" tabindex="0">
+          <i class="fa-solid fa-gear"></i> Configurações
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div style="font-size:var(--text-xs);color:var(--color-text-faint);text-align:center;padding:var(--space-2)">
+          Rimuhub v1.1</div>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:var(--space-3)">
+          <button class="btn-icon mobile-menu-btn" id="mobileMenuButton" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <span class="topbar-title" id="pageTitle">Configurações</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn-icon" id="themeToggle" data-theme-toggle aria-label="Alternar tema">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="./page-add.html">
+            <i class="fa-solid fa-plus"></i> Adicionar
+          </a>
+        </div>
+      </header>
+
+      <main class="main-content" id="mainContent">
+        <div class="page" id="page-settings">
+          <div class="settings-container">
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <div class="settings-card-icon"><i class="fa-brands fa-google"></i></div>
+                <div class="settings-card-header-text">
+                  <h3>Google Sheets — Visualização</h3>
+                  <p>URL pública da planilha para leitura e exibição dos dados</p>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="sheetsUrl">URL do Google Sheets <span class="required">*</span></label>
+                <div class="input-with-icon">
+                  <i class="fa-solid fa-link input-icon"></i>
+                  <input class="form-input" type="url" id="sheetsUrl"
+                    placeholder="https://docs.google.com/spreadsheets/d/..." style="padding-left:2.25rem" autocomplete="off">
+                </div>
+                <span class="form-hint"><i class="fa-solid fa-circle-info" style="margin-right:4px"></i>A planilha
+                  precisa
+                  ser pública ou compartilhada como "qualquer pessoa com o link"</span>
+              </div>
+              <div id="sheetsStatus" class="settings-status disconnected">
+                <i class="fa-solid fa-circle-xmark"></i> Não conectado — insira a URL acima
+              </div>
+              <button class="btn btn-primary" id="btnSaveSheetsUrl">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Salvar URL da Planilha
+              </button>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <div class="settings-card-icon"><i class="fa-solid fa-database"></i></div>
+                <div class="settings-card-header-text">
+                  <h3>SheetDB — API de Edição</h3>
+                  <p>API key ou URL para criar, editar e excluir registros</p>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="sheetdbKey">API Key ou URL do SheetDB <span
+                    class="required">*</span></label>
+                <div class="input-with-icon">
+                  <i class="fa-solid fa-key input-icon"></i>
+                  <input class="form-input" type="text" id="sheetdbKey"
+                    placeholder="https://sheetdb.io/api/v1/... ou sua API key" style="padding-left:2.25rem" autocomplete="off">
+                </div>
+                <span class="form-hint"><i class="fa-solid fa-circle-info" style="margin-right:4px"></i>Acesse <a
+                    href="https://sheetdb.io" target="_blank" rel="noopener noreferrer"
+                    style="color:var(--color-primary)">sheetdb.io</a> para gerar a URL da API da sua planilha</span>
+              </div>
+              <div id="sheetdbStatus" class="settings-status disconnected">
+                <i class="fa-solid fa-circle-xmark"></i> Não configurado — insira a chave acima
+              </div>
+              <button class="btn btn-primary" id="btnSaveSheetDBKey">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Salvar Configuração SheetDB
+              </button>
+            </div>
+
+            <div class="settings-card" style="background:var(--color-surface-offset);border-style:dashed">
+              <div style="display:flex;align-items:center;gap:var(--space-3)">
+                <div
+                  style="width:36px;height:36px;border-radius:var(--radius-md);background:var(--color-surface-dynamic);display:flex;align-items:center;justify-content:center;color:var(--color-text-muted);font-size:0.875rem;flex-shrink:0">
+                  <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <div>
+                  <div style="font-weight:600;font-size:var(--text-sm);color:var(--color-text)">Como configurar?</div>
+                  <div style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:2px">
+                    1. Crie uma planilha no Google Sheets com colunas: <code
+                      style="background:var(--color-surface-dynamic);padding:1px 4px;border-radius:3px">id, titulo, imagem, descricao, categoria, link</code><br>
+                    2. Publique a planilha publicamente<br>
+                    3. Cadastre no <a href="https://sheetdb.io" target="_blank" rel="noopener noreferrer"
+                      style="color:var(--color-primary)">SheetDB</a> para obter a URL da API<br>
+                    4. Cole as URLs nos campos acima
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../js/page/settings.js"></script>
+</body>
+
+</html>

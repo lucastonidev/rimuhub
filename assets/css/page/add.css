@@ -1,0 +1,111 @@
+.hidden {
+  display: none !important;
+}
+
+.add-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.add-form {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.image-preview-wrap {
+  margin-top: var(--space-2);
+  max-width: 300px;
+  max-height: 180px;
+}
+
+.image-preview-container {
+  width: 100%;
+  height: 100%;
+  display: none;
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-surface-offset);
+  border: 1px solid var(--color-border);
+}
+
+.image-preview-container.visible {
+  display: flex;
+}
+
+.image-preview-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-badge {
+  position: absolute;
+  bottom: var(--space-2);
+  left: var(--space-2);
+  background: oklch(0.15 0 0 / 0.6);
+  color: white;
+  font-size: var(--text-xs);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.preview-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  margin-top: var(--space-2);
+  user-select: none;
+}
+
+.preview-toggle input[type="checkbox"] {
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.category-row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-end;
+}
+
+.category-row .form-group {
+  flex: 1;
+}
+
+.new-cat-row {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.new-cat-row .form-input {
+  flex: 1;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-divider);
+}
