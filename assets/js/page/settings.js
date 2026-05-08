@@ -1,89 +1,71 @@
-import theme from "../utils/theme.js";
-import MenuMobile from "../utils/menuMobile.js";
-const appTheme = new theme();
+import Theme from '../utils/theme.js';
+import MenuMobile from '../utils/menuMobile.js';
+
+const appTheme = new Theme();
 const menuMobile = new MenuMobile();
 
 class Settings {
   constructor() {
-    this.rimuhubconfig = {
+    this.config = {
       RIMUHUB_ID: null,
       RIMUHUB_SHEETDB_KEY: null,
     };
-    this.loadConfig();
-    this.events();
-    menuMobile.init();
     appTheme.init();
+    menuMobile.init();
+    this.loadConfig();
+    this.registerEvents();
   }
 
   loadConfig() {
-    const config = localStorage.getItem("RIMUHUB_CONFIG") || "{}";
-    const sheetsUrlStatus = document.getElementById("sheetsStatus");
-    const sheetdbStatus = document.getElementById("sheetdbStatus");
-    this.rimuhubconfig = JSON.parse(config);
-    if (this.rimuhubconfig.RIMUHUB_ID) {
-      sheetsUrlStatus.classList.remove("disconnected");
-      sheetsUrlStatus.classList.add("connected");
-      sheetsUrlStatus.innerHTML =
-        '<i class="fa-solid fa-circle-check"></i> URL da planilha salva';
-    }
+    const saved = JSON.parse(localStorage.getItem('RIMUHUB_CONFIG') || '{}');
+    this.config = saved;
 
-    if (this.rimuhubconfig.RIMUHUB_SHEETDB_KEY) {
-      sheetdbStatus.classList.remove("disconnected");
-      sheetdbStatus.classList.add("connected");
-      sheetdbStatus.innerHTML =
-        '<i class="fa-solid fa-circle-check"></i> Chave SheetDB salva';
+    if (saved.RIMUHUB_ID) {
+      this.setStatus('sheetsStatus', true);
+    }
+    if (saved.RIMUHUB_SHEETDB_KEY) {
+      this.setStatus('sheetdbStatus', true);
     }
   }
 
   saveConfig() {
-    localStorage.setItem("RIMUHUB_CONFIG", JSON.stringify(this.rimuhubconfig));
+    localStorage.setItem('RIMUHUB_CONFIG', JSON.stringify(this.config));
   }
 
-  formatUrl(url) {
-    return url.trim().split("/")[5];
+  setStatus(elementId, connected) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    el.className = connected ? 'connected' : 'disconnected';
+    el.innerHTML = connected
+      ? '<i class="fa-solid fa-circle-check"></i> Salvo'
+      : '<i class="fa-solid fa-circle-xmark"></i> Não configurado';
   }
 
-  events() {
-    document
-      .getElementById("btnSaveSheetsUrl")
-      .addEventListener("click", (e) => {
-        e.preventDefault();
-        const urlInput = document.getElementById("sheetsUrl");
-        const url = urlInput.value.trim();
-        if (url) {
-          const sheetId = this.formatUrl(url);
-          if (sheetId) {
-            this.rimuhubconfig.RIMUHUB_ID = sheetId;
-            this.saveConfig();
-            document
-              .getElementById("sheetsStatus")
-              .classList.remove("disconnected");
-            document.getElementById("sheetsStatus").classList.add("connected");
-            document.getElementById("sheetsStatus").innerHTML =
-              '<i class="fa-solid fa-circle-check"></i> URL da planilha salva';
-          }
-        }
-      });
-    document
-      .getElementById("btnSaveSheetDBKey")
-      .addEventListener("click", (e) => {
-        e.preventDefault();
-        const urlInput = document.getElementById("sheetdbKey");
-        const url = urlInput.value.trim();
-        if (url) {
-          const sheetdbkey = this.formatUrl(url) || url;
-          if (sheetdbkey) {
-            this.rimuhubconfig.RIMUHUB_SHEETDB_KEY = sheetdbkey;
-            this.saveConfig();
-            document
-              .getElementById("sheetdbStatus")
-              .classList.remove("disconnected");
-            document.getElementById("sheetdbStatus").classList.add("connected");
-            document.getElementById("sheetdbStatus").innerHTML =
-              '<i class="fa-solid fa-circle-check"></i> Chave SheetDB salva';
-          }
-        }
-      });
+  extractSheetId(url) {
+    return url.trim().split('/')[5] || null;
+  }
+
+  registerEvents() {
+    document.getElementById('btnSaveSheetsUrl').addEventListener('click', (e) => {
+      e.preventDefault();
+      const url = document.getElementById('sheetsUrl').value.trim();
+      if (!url) return;
+      const sheetId = this.extractSheetId(url);
+      if (sheetId) {
+        this.config.RIMUHUB_ID = sheetId;
+        this.saveConfig();
+        this.setStatus('sheetsStatus', true);
+      }
+    });
+
+    document.getElementById('btnSaveSheetDBKey').addEventListener('click', (e) => {
+      e.preventDefault();
+      const value = document.getElementById('sheetdbKey').value.trim();
+      if (!value) return;
+      this.config.RIMUHUB_SHEETDB_KEY = this.extractSheetId(value) || value;
+      this.saveConfig();
+      this.setStatus('sheetdbStatus', true);
+    });
   }
 }
 

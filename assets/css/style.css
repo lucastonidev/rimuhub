@@ -8,9 +8,10 @@
   gap: var(--space-6);
 }
 
+/* === SHARE BANNER === */
 .share-banner {
-  background: var(--color-primary-highlight);
-  border: 1px solid oklch(from var(--color-primary) l c h / 0.2);
+  background: rgba(255, 107, 157, 0.08);
+  border: 1px solid rgba(255, 107, 157, 0.2);
   border-radius: var(--radius-lg);
   padding: var(--space-4) var(--space-5);
   display: flex;
@@ -27,12 +28,12 @@
 .share-banner-text h4 {
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--accent);
 }
 
 .share-banner-text p {
   font-size: var(--text-xs);
-  color: var(--color-primary);
+  color: var(--accent);
   opacity: 0.8;
   margin-top: 2px;
 }
@@ -45,17 +46,18 @@
 }
 
 .share-url-input {
-  background: white;
-  border: 1px solid oklch(from var(--color-primary) l c h / 0.3);
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 107, 157, 0.3);
   border-radius: var(--radius-md);
   padding: var(--space-2) var(--space-3);
   font-size: var(--text-xs);
   font-family: monospace;
-  color: var(--color-primary-active);
+  color: var(--text-primary);
   min-width: 280px;
   flex: 1;
 }
 
+/* === TOOLBAR === */
 .view-toolbar {
   display: flex;
   align-items: center;
@@ -102,7 +104,7 @@
   font-family: var(--font-display);
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--color-text-muted);
+  color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -118,26 +120,26 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
   border-radius: var(--radius-full);
   font-size: var(--text-xs);
   font-weight: 500;
-  color: var(--color-text-muted);
+  color: var(--text-secondary);
   cursor: pointer;
   transition: all var(--transition);
 }
 
 .folder-chip:hover {
-  background: var(--color-surface-offset);
-  color: var(--color-text);
-  border-color: var(--color-text-faint);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
 }
 
 .folder-chip.active {
-  background: var(--color-primary-highlight);
-  color: var(--color-primary);
-  border-color: oklch(from var(--color-primary) l c h / 0.3);
+  background: rgba(255, 107, 157, 0.12);
+  color: var(--accent);
+  border-color: rgba(255, 107, 157, 0.3);
 }
 
 .folder-chip i {
@@ -145,14 +147,14 @@
 }
 
 .folder-chip .count {
-  background: var(--color-surface-dynamic);
+  background: var(--bg-primary);
   border-radius: var(--radius-full);
   padding: 1px var(--space-1);
   font-size: 10px;
 }
 
 .folder-chip.active .count {
-  background: oklch(from var(--color-primary) l c h / 0.15);
+  background: rgba(255, 107, 157, 0.2);
 }
 
 /* === CARDS GRID === */
@@ -163,8 +165,8 @@
 }
 
 .info-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   overflow: hidden;
   display: flex;
@@ -177,12 +179,13 @@
 
 .info-card:hover {
   box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  border-color: rgba(255, 107, 157, 0.25);
 }
 
 .card-image {
   aspect-ratio: 16/9;
-  background: var(--color-surface-offset);
+  background: var(--bg-secondary);
   overflow: hidden;
   position: relative;
   flex-shrink: 0;
@@ -213,7 +216,7 @@
   position: absolute;
   top: var(--space-2);
   left: var(--space-2);
-  background: oklch(0.15 0 0 / 0.55);
+  background: rgba(0, 0, 0, 0.6);
   color: white;
   font-size: var(--text-xs);
   padding: var(--space-1) var(--space-2);
@@ -237,13 +240,13 @@
   font-family: var(--font-display);
   font-size: var(--text-base);
   font-weight: 600;
-  color: var(--color-text);
+  color: var(--text-primary);
   line-height: 1.3;
 }
 
 .card-desc {
   font-size: var(--text-xs);
-  color: var(--color-text-muted);
+  color: var(--text-secondary);
   line-height: 1.6;
   flex: 1;
   display: -webkit-box;
@@ -254,7 +257,7 @@
 
 .card-footer {
   padding: var(--space-3) var(--space-4);
-  border-top: 1px solid var(--color-divider);
+  border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -279,16 +282,16 @@
 }
 
 .card-action-edit {
-  color: var(--color-text-muted);
+  color: var(--text-secondary);
 }
 
 .card-action-edit:hover {
-  background: var(--color-surface-offset);
-  color: var(--color-text);
+  background: var(--bg-secondary);
+  color: var(--accent-secondary);
 }
 
 .card-action-delete {
-  color: var(--color-error);
+  color: var(--error);
 }
 
 .card-action-delete:hover {
@@ -302,7 +305,7 @@
   align-items: center;
   text-align: center;
   padding: var(--space-20) var(--space-8);
-  color: var(--color-text-muted);
+  color: var(--text-secondary);
   gap: var(--space-4);
 }
 
@@ -310,7 +313,7 @@
   width: 56px;
   height: 56px;
   border-radius: var(--radius-xl);
-  background: var(--color-surface-offset);
+  background: var(--bg-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -322,28 +325,23 @@
   font-family: var(--font-display);
   font-size: var(--text-base);
   font-weight: 600;
-  color: var(--color-text);
+  color: var(--text-primary);
 }
 
 .empty-state p {
   font-size: var(--text-sm);
-  color: var(--color-text-muted);
+  color: var(--text-secondary);
   max-width: 36ch;
 }
 
-/* === LOADING / SKELETON === */
+/* === SKELETON === */
 @keyframes shimmer {
-  0% {
-    background-position: -200% 0
-  }
-
-  100% {
-    background-position: 200% 0
-  }
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
 }
 
 .skeleton {
-  background: linear-gradient(90deg, var(--color-surface-offset) 25%, var(--color-surface-dynamic) 50%, var(--color-surface-offset) 75%);
+  background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-card) 50%, var(--bg-secondary) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;
   border-radius: var(--radius-sm);
