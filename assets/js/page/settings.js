@@ -35,7 +35,7 @@ class Settings {
   setStatus(elementId, connected) {
     const el = document.getElementById(elementId);
     if (!el) return;
-    el.className = connected ? 'connected' : 'disconnected';
+    connected ? el.classList.add('connected') : el.classList.remove('connected');
     el.innerHTML = connected
       ? '<i class="fa-solid fa-circle-check"></i> Salvo'
       : '<i class="fa-solid fa-circle-xmark"></i> Não configurado';

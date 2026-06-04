@@ -92,7 +92,7 @@ class AddPage {
     const data = {
       id: `inf_${Date.now()}`,
       titulo: document.getElementById('addTitle').value.trim(),
-      imagem: document.getElementById('addImage').value.trim(),
+      imagem: this.convertDriveUrl(document.getElementById('addImage').value.trim()),
       descricao: document.getElementById('addDesc').value.trim(),
       categoria: document.getElementById('addCategory').value,
       link: document.getElementById('addLink').value.trim(),

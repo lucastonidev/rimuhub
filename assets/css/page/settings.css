@@ -145,16 +145,18 @@
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
+  font-weight: bold;
+  text-shadow: 3px 2px 3px #00000092;
 }
 
 .settings-status.connected {
-  background: var(--color-success-highlight);
+  background: var(--color-error-highlight);
   color: var(--color-success);
 }
 
 .settings-status.disconnected {
-  background: var(--color-error-highlight);
+  background: var(--color-success);
   color: var(--color-text);
 }
 
