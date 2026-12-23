@@ -18,7 +18,7 @@ router.get("/favicons", getFaviconCandidates);
 router.get("/icon-proxy", proxyIconImage);
 router.post(
   "/upload-drive",
-  express.raw({ type: ["image/png", "application/octet-stream"], limit: "6mb" }),
+  express.raw({ type: ["image/png", "application/octet-stream"], limit: "4mb" }),
   uploadItemImageToDrive,
 );
 router.post("/", createItem);

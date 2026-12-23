@@ -8,7 +8,9 @@ import changelogRoutes from "./src/routes/changelog.routes.js";
 import settingsRoutes from "./src/routes/settings.routes.js";
 import driveRoutes from "./src/routes/drive.routes.js";
 
-dotenv.config({ path: ".env", override: true });
+if (!process.env.VERCEL) {
+  dotenv.config({ path: ".env" });
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
