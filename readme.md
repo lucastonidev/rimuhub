@@ -174,6 +174,31 @@ o link de uma planilha de exemplo: [Planilha](https://docs.google.com/spreadshee
 4. Ler e agrupar os itens por categoria.
 5. Visualizar, editar, excluir e compartilhar a coleção.
 
+## Mini-Canva, Exportação PNG e Upload OAuth no Google Drive
+
+Na página `/add`, o editor **Mini-Canva** (`#cardCanvas`) gera capas automaticamente com:
+
+- Layout padrão (`R RimuHub`, bloco de ícone à esquerda e título com quebra automática à direita).
+- Seletor de fonte em tempo real (`DM Sans`, `Inter`, `Georgia`, `Monospace`).
+- Extração de ícone sem erro de CORS via `GET /items/favicon?url=...`.
+- Exportação local em PNG (`#btnExportPng`).
+- Upload direto para o Google Drive via OAuth 2.0 (escopo `drive.file`) com permissão de leitura pública via link (`anyoneWithLink`), preenchendo automaticamente `#addImage`.
+
+### Variáveis de ambiente (Vercel / local)
+
+```env
+GOOGLE_CLIENT_ID=seu_client_id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=seu_client_secret
+GOOGLE_REDIRECT_URI=https://seu-dominio.vercel.app/api/drive/callback
+COOKIE_SECRET=chave_aleatoria_para_criptografar_cookies_oauth
+```
+
+### Persistência stateless
+
+Os tokens OAuth (`access_token`, `refresh_token`, `expiry_date`) são armazenados em um cookie `HttpOnly` criptografado com **AES-256-GCM** (`rimuhub_drive_token`), compatível com funções serverless na Vercel sem depender de estado em memória. O front-end nunca recebe esses tokens.
+
+> **Atenção:** o upload pelo botão **Enviar PNG para o Drive** aplica permissão `anyoneWithLink` (leitura pública via link) ao PNG enviado, para que a imagem carregue nos cards.
+
 ## Observações finais
 
 O RimuHub é uma solução prática para criar um gerenciador visual de links usando ferramentas simples de manter e acessíveis até para quem não quer montar um backend próprio. O principal cuidado é lembrar que a facilidade de usar Google Sheets como base pública traz uma limitação importante de privacidade, então ele deve ser usado somente com informações que podem ser expostas sem risco. [cite:44][cite:50][cite:53]

@@ -1,0 +1,103 @@
+<%- include('./partials/head', { pageCss: 'page/add.css' }) %>
+<body>
+  <%- include('./partials/sidebar') %>
+  <%- include('./partials/topbar') %>
+
+  <main class="main-content" id="mainContent">
+    <div class="page" id="page-add">
+      <div class="add-container">
+        <div class="add-editor-banner">
+          <div>
+            <h3>Precisa de uma capa personalizada?</h3>
+            <p>Monte a capa no Editor, busque o ícone do site ou envie uma imagem e salve direto no Google Drive.</p>
+          </div>
+          <a class="btn btn-primary btn-sm" id="openEditorBtn" href="/editor">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Abrir Editor de Capa
+          </a>
+        </div>
+
+        <form class="add-form" id="addForm">
+          <div class="form-group">
+            <label class="form-label" for="addTitle">Título <span class="required">*</span></label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-heading input-icon"></i>
+              <input class="form-input" type="text" id="addTitle" placeholder="Nome do site ou recurso"
+                style="padding-left:2.25rem" required autocomplete="off">
+            </div>
+          </div>
+
+          <div class="form-group" id="imageGroup">
+            <label class="form-label" for="addImage">Imagem <span class="form-hint"
+                style="font-weight:400;margin-left:4px">(opcional — link do Google Drive ou gerado no Editor)</span></label>
+            <div class="input-with-icon">
+              <i class="fa-brands fa-google-drive input-icon"></i>
+              <input class="form-input" type="text" id="addImage"
+                placeholder="https://drive.google.com/file/d/.../view" style="padding-left:2.25rem" autocomplete="off">
+            </div>
+            <span class="form-hint"><i class="fa-solid fa-circle-info" style="margin-right:4px"></i>Links do Google
+              Drive são convertidos automaticamente para incorporação</span>
+            <div class="image-preview-wrap">
+              <label class="preview-toggle">
+                <input type="checkbox" id="previewToggle"> Mostrar prévia da imagem
+              </label>
+              <div class="image-preview-container" id="imagePreviewContainer">
+                <img id="imagePreviewImg" src="" alt="Prévia da imagem" loading="lazy">
+                <div class="preview-badge"><i class="fa-solid fa-eye"></i> Prévia</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="addDesc">Descrição</label>
+            <textarea class="form-textarea" id="addDesc"
+              placeholder="Descreva para que serve este site ou recurso..." rows="4"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="addCategory">Categoria</label>
+            <div class="category-row">
+              <div class="form-group" style="margin:0">
+                <select class="form-select" id="addCategory">
+                  <option value="">Carregando categorias...</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-secondary" id="newCatBtn"
+                title="Criar nova categoria">
+                <i class="fa-solid fa-folder-plus"></i> Nova
+              </button>
+            </div>
+            <div class="new-cat-row hidden" id="newCatRow">
+              <input class="form-input" type="text" id="newCatInput" placeholder="Nome da nova categoria" autocomplete="off">
+              <button type="button" class="btn btn-primary btn-create"><i
+                  class="fa-solid fa-check"></i></button>
+              <button type="button" class="btn btn-ghost btn-cancel"><i
+                  class="fa-solid fa-xmark"></i></button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="addLink">Link <span class="required">*</span></label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-arrow-up-right-from-square input-icon"></i>
+              <input class="form-input" type="url" id="addLink" placeholder="https://exemplo.com"
+                style="padding-left:2.25rem" required autocomplete="off">
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="addClearBtn"><i
+                class="fa-solid fa-rotate-left"></i>
+              Limpar</button>
+            <button type="submit" class="btn btn-primary" id="addSubmitBtn"><i class="fa-solid fa-floppy-disk"></i>
+              Salvar Informação</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  </div>
+  </div>
+
+  <script type="module" src="/js/page/add.js"></script>
+</body>
+</html>

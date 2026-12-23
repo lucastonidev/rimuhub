@@ -1,0 +1,282 @@
+<%- include('./partials/head', { pageCss: 'page/editor.css' }) %>
+<body class="mini-canva-body">
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Header estilo Canva -->
+  <header class="mc-header">
+    <div class="mc-header-left">
+      <a class="mc-header-btn" href="/" title="Voltar ao início" aria-label="Voltar ao início">
+        <i class="fa-solid fa-house"></i>
+      </a>
+      <a class="mc-header-btn mc-header-link" href="/add" title="Ir para Adicionar Item">
+        <i class="fa-solid fa-plus"></i> <span>Adicionar</span>
+      </a>
+    </div>
+
+    <div class="mc-header-center">
+      <input
+        type="text"
+        class="mc-doc-title"
+        id="docNameInput"
+        value="Nova capa RimuHub"
+        aria-label="Nome do arquivo"
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="mc-header-right">
+      <button class="mc-header-btn mc-header-link" type="button" id="btnExportPng">
+        <i class="fa-solid fa-download"></i> <span>Baixar</span>
+      </button>
+      <button class="mc-export-btn" type="button" id="btnUploadDrive">
+        <i class="fa-solid fa-cloud-arrow-up"></i> <span>Exportar</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Shell principal: Rail de ícones + Gaveta lateral + Palco do Canvas -->
+  <div class="mc-shell">
+    <!-- Barra estreita de ícones (rail) -->
+    <nav class="mc-rail" aria-label="Ferramentas do editor">
+      <button class="mc-rail-btn active" type="button" data-panel="panel-icons">
+        <i class="fa-solid fa-icons"></i>
+        <span>Ícones</span>
+      </button>
+      <button class="mc-rail-btn" type="button" data-panel="panel-text">
+        <i class="fa-solid fa-font"></i>
+        <span>Texto</span>
+      </button>
+      <button class="mc-rail-btn" type="button" data-panel="panel-uploads">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <span>Uploads</span>
+      </button>
+      <button class="mc-rail-btn" type="button" data-panel="panel-style">
+        <i class="fa-solid fa-sliders"></i>
+        <span>Estilo</span>
+      </button>
+      <button class="mc-rail-btn" type="button" data-panel="panel-drive">
+        <i class="fa-brands fa-google-drive"></i>
+        <span>Drive</span>
+      </button>
+    </nav>
+
+    <!-- Gaveta retrátil de opções -->
+    <aside class="mc-drawer" id="mcDrawer" aria-label="Opções da ferramenta">
+      <button class="mc-drawer-collapse" type="button" id="btnToggleDrawer" title="Recolher painel" aria-label="Recolher painel">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <!-- Painel: Ícones -->
+      <div class="mc-panel active" id="panel-icons">
+        <h3 class="mc-panel-title">Ícones do site</h3>
+        <div class="form-group">
+          <label class="form-label" for="siteUrlInput">URL do site</label>
+          <div class="mc-input-row">
+            <input class="form-input" type="url" id="siteUrlInput" placeholder="https://drive.google.com" autocomplete="off">
+            <button class="btn btn-secondary btn-sm" type="button" id="btnSearchIcons" title="Buscar ícones">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="icons-grid" id="iconsGrid">
+          <span class="icons-empty">Cole uma URL e clique na lupa para ver as opções de ícone.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="iconSizeInput">
+            Tamanho do ícone <span id="iconSizeValue">190px</span>
+          </label>
+          <input class="mc-range" type="range" id="iconSizeInput" min="64" max="280" value="190">
+        </div>
+
+        <button class="btn btn-ghost btn-sm" type="button" id="btnClearIcon" style="align-self:flex-start">
+          <i class="fa-solid fa-trash-can"></i> Remover ícone
+        </button>
+      </div>
+
+      <!-- Painel: Texto -->
+      <div class="mc-panel" id="panel-text">
+        <h3 class="mc-panel-title">Texto</h3>
+
+        <button class="mc-primary-tool-btn" type="button" id="btnAddTitleLayer">
+          <i class="fa-solid fa-t"></i> Adicionar uma caixa de título
+        </button>
+
+        <div class="mc-text-presets">
+          <button class="mc-preset-btn mc-preset-title" type="button" id="btnPresetTitle">
+            Inserir um título
+          </button>
+          <button class="mc-preset-btn mc-preset-subtitle" type="button" id="btnPresetSubtitle">
+            Inserir um subtítulo
+          </button>
+        </div>
+
+        <div class="mc-divider"></div>
+
+        <div class="form-group">
+          <label class="form-label" for="selectedTextInput">Texto selecionado</label>
+          <input class="form-input" type="text" id="selectedTextInput" placeholder="Clique em um texto no canvas" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="canvasFontSelect">Fonte</label>
+          <select class="form-select" id="canvasFontSelect">
+            <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond (Serif)</option>
+            <option value="'Playfair Display', Georgia, serif">Playfair Display (Serif)</option>
+            <option value="'DM Sans', 'Inter', sans-serif">DM Sans</option>
+            <option value="'Inter', 'Helvetica Neue', sans-serif">Inter</option>
+            <option value="'Langar', cursive">Langar</option>
+            <option value="Georgia, serif">Georgia</option>
+            <option value="ui-monospace, SFMono-Regular, Menlo, monospace">Monospace</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="titleSizeInput">
+            Tamanho <span id="titleSizeValue">54px</span>
+          </label>
+          <input class="mc-range" type="range" id="titleSizeInput" min="18" max="92" value="54">
+        </div>
+
+        <div class="mc-row-between">
+          <div class="form-group" style="flex:1">
+            <label class="form-label" for="textColorInput">Cor do texto</label>
+            <input class="mc-color-input" type="color" id="textColorInput" value="#f5f7fa">
+          </div>
+          <label class="mc-checkbox" style="margin-top:20px">
+            <input type="checkbox" id="uppercaseCheckbox" checked>
+            Maiúsculas
+          </label>
+        </div>
+
+        <button class="btn btn-ghost btn-sm" type="button" id="btnDeleteTextLayer" style="align-self:flex-start">
+          <i class="fa-solid fa-trash-can"></i> Remover camada
+        </button>
+      </div>
+
+      <!-- Painel: Uploads -->
+      <div class="mc-panel" id="panel-uploads">
+        <h3 class="mc-panel-title">Uploads</h3>
+        <label class="mc-primary-tool-btn mc-file-label" for="iconFileInput">
+          <i class="fa-solid fa-upload"></i> Enviar imagem do computador
+        </label>
+        <input type="file" id="iconFileInput" accept="image/*" hidden>
+        <p class="mc-panel-hint">
+          Aceita PNG, JPG, SVG ou WEBP. A imagem será exibida no painel esquerdo do card e pode ser arrastada livremente.
+        </p>
+      </div>
+
+      <!-- Painel: Estilo -->
+      <div class="mc-panel" id="panel-style">
+        <h3 class="mc-panel-title">Estilo da capa</h3>
+        <div class="mc-color-grid">
+          <div class="form-group">
+            <label class="form-label" for="leftBgInput">Painel esq.</label>
+            <input class="mc-color-input" type="color" id="leftBgInput" value="#121319">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rightBgInput">Painel dir.</label>
+            <input class="mc-color-input" type="color" id="rightBgInput" value="#070a0f">
+          </div>
+        </div>
+
+        <p class="mc-panel-hint">
+          A logo <strong>R RimuHub</strong> é fixa na parte superior do painel direito, e o título fica posicionado logo abaixo dela.
+        </p>
+
+        <button class="btn btn-secondary btn-sm" type="button" id="btnResetLayout" style="align-self:flex-start">
+          <i class="fa-solid fa-rotate-left"></i> Resetar layout padrão
+        </button>
+      </div>
+
+      <!-- Painel: Google Drive -->
+      <div class="mc-panel" id="panel-drive">
+        <h3 class="mc-panel-title">Google Drive</h3>
+        <span class="drive-status disconnected" id="driveAuthStatus">
+          <i class="fa-solid fa-circle-xmark"></i> Drive desconectado
+        </span>
+
+        <div class="form-group">
+          <label class="form-label" for="driveFolderSelect">Pasta de destino</label>
+          <select class="form-select" id="driveFolderSelect">
+            <option value="">Raiz do Drive (padrão)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="driveFolderId">Ou ID manual da pasta</label>
+          <input class="form-input" type="text" id="driveFolderId" placeholder="Ex.: 1AbC2dEf..." autocomplete="off">
+        </div>
+
+        <div class="drive-public-warning">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>
+            Ao clicar em <strong>Exportar</strong>, o PNG receberá permissão de
+            <strong>leitura pública via link</strong> (<code>anyoneWithLink</code>)
+            e você será redirecionado para <strong>/add</strong> com a URL preenchida.
+          </span>
+        </div>
+
+        <div class="mc-drive-actions">
+          <a class="btn btn-secondary btn-sm" id="btnConnectDrive" href="/api/drive/auth">
+            <i class="fa-brands fa-google-drive"></i> Conectar Drive
+          </a>
+          <button class="btn btn-ghost btn-sm hidden" type="button" id="btnDisconnectDrive">
+            <i class="fa-solid fa-right-from-bracket"></i> Sair
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Barra de redimensionamento da gaveta -->
+    <div class="mc-drawer-resizer" id="drawerResizer" title="Arraste para redimensionar o painel" aria-hidden="true"></div>
+
+    <!-- Palco principal do Canvas -->
+    <main class="mc-stage-area">
+      <div class="mc-canvas-wrap" id="mcCanvasWrap">
+        <div class="mc-canvas-box" id="mcCanvasBox">
+          <canvas id="cardCanvas" width="800" height="400"></canvas>
+          <input
+            type="text"
+            class="mc-inline-editor hidden"
+            id="inlineCanvasEditor"
+            aria-label="Editar texto no canvas"
+            autocomplete="off"
+          >
+        </div>
+      </div>
+
+      <footer class="mc-bottom-bar">
+        <div class="mc-bottom-hint">
+          <i class="fa-solid fa-hand-pointer"></i>
+          Clique para selecionar/redimensionar · 2 cliques no texto para editar · Botão direito para opções
+        </div>
+        <div class="mc-zoom-control">
+          <input type="range" id="zoomRange" min="50" max="150" value="100" aria-label="Zoom do canvas">
+          <span id="zoomValue">100%</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Menu de contexto (botão direito no canvas) -->
+  <div class="mc-context-menu hidden" id="canvasContextMenu" role="menu">
+    <button type="button" class="mc-ctx-item" data-action="edit" role="menuitem">
+      <i class="fa-regular fa-pen-to-square"></i> Editar texto
+    </button>
+    <button type="button" class="mc-ctx-item" data-action="duplicate" role="menuitem">
+      <i class="fa-regular fa-clone"></i> Duplicar
+    </button>
+    <button type="button" class="mc-ctx-item" data-action="center" role="menuitem">
+      <i class="fa-solid fa-align-center"></i> Centralizar
+    </button>
+    <div class="mc-ctx-sep"></div>
+    <button type="button" class="mc-ctx-item mc-ctx-danger" data-action="delete" role="menuitem">
+      <i class="fa-regular fa-trash-can"></i> Excluir
+    </button>
+  </div>
+
+  <script type="module" src="/js/page/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <img src="/img/favicon_io/favicon.ico" alt="" class="logo-icon">
+      <span class="logo-text">Rimuhub</span>
+    </div>
+    <nav class="sidebar-nav" role="navigation" aria-label="Principal">
+      <span class="nav-label">Navegação</span>
+      <a class="nav-item <%= activePage === 'index' ? 'active' : '' %>" href="/">
+        <i class="fa-solid fa-table-cells-large"></i> Visualizar
+      </a>
+      <a class="nav-item <%= activePage === 'add' ? 'active' : '' %>" href="/add">
+        <i class="fa-solid fa-plus"></i> Adicionar
+      </a>
+      <a class="nav-item <%= activePage === 'editor' ? 'active' : '' %>" href="/editor">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Editor de Capa
+      </a>
+      <a class="nav-item <%= activePage === 'changelog' ? 'active' : '' %>" href="/changelog">
+        <i class="fa-solid fa-clock-rotate-left"></i> Changelog
+      </a>
+      <span class="nav-label" style="margin-top:var(--space-4)">Sistema</span>
+      <a class="nav-item <%= activePage === 'settings' ? 'active' : '' %>" href="/settings">
+        <i class="fa-solid fa-gear"></i> Configurações
+      </a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div style="font-size:var(--text-xs);color:var(--color-text-faint);text-align:center;padding:var(--space-2)">
+        Rimuhub v1.1
+      </div>
+    </div>
+  </aside>

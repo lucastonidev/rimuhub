@@ -1,0 +1,41 @@
+<%- include('./partials/head', { pageCss: 'page/settings.css' }) %>
+<body>
+  <%- include('./partials/sidebar') %>
+  <%- include('./partials/topbar') %>
+
+  <main class="main-content" id="mainContent">
+    <div class="page" id="page-changelog">
+      <div class="settings-container">
+        <% if (entries && entries.length > 0) { %>
+          <% entries.forEach((entry) => { %>
+            <section class="settings-card">
+              <div class="settings-card-header">
+                <div class="settings-card-icon">
+                  <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <div class="settings-card-header-text">
+                  <h3><%= entry.version %> — <%= entry.title %></h3>
+                  <p><%= entry.date %></p>
+                </div>
+              </div>
+              <ul style="display:flex;flex-direction:column;gap:var(--space-2);padding-left:var(--space-5);list-style:disc;color:var(--color-text-muted);font-size:var(--text-sm)">
+                <% entry.changes.forEach((change) => { %>
+                  <li><%= change %></li>
+                <% }) %>
+              </ul>
+            </section>
+          <% }) %>
+        <% } else { %>
+          <div class="empty-state">
+            <div class="empty-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <h3>Sem registros ainda</h3>
+            <p>O histórico de atualizações aparecerá aqui.</p>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </main>
+  </div>
+  </div>
+</body>
+</html>

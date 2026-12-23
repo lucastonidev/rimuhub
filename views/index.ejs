@@ -1,0 +1,67 @@
+<%- include('./partials/head', { pageCss: 'style.css' }) %>
+<body>
+  <%- include('./partials/sidebar') %>
+  <%- include('./partials/topbar') %>
+
+  <main class="main-content" id="mainContent">
+    <div class="view-container">
+      <% if (typeof notFound !== 'undefined' && notFound) { %>
+        <div class="empty-state">
+          <div class="empty-icon"><i class="fa-solid fa-compass"></i></div>
+          <h3>Rota não encontrada</h3>
+          <p>Volte para a visualização principal para continuar.</p>
+          <a class="btn btn-primary btn-sm" href="/">Voltar ao início</a>
+        </div>
+      <% } else { %>
+        <div class="view-toolbar">
+          <div class="view-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input class="form-input" type="search" id="searchInput" placeholder="Buscar por título ou descrição...">
+          </div>
+          <div style="display:flex;align-items:center;gap:var(--space-2)">
+            <span class="badge badge-muted" id="itemCount">0 itens</span>
+            <button class="btn btn-secondary btn-sm" id="refreshBtn" type="button">
+              <i class="fa-solid fa-rotate"></i> Atualizar
+            </button>
+            <button class="btn btn-secondary btn-sm" id="copyLinkBtn" type="button">
+              <i class="fa-solid fa-link"></i> Compartilhar
+            </button>
+          </div>
+        </div>
+
+        <section class="folders-section">
+          <div class="folders-header">
+            <h3>Categorias</h3>
+          </div>
+          <div class="folders-list" id="foldersList"></div>
+        </section>
+
+        <section class="cards-grid" id="cardsGrid"></section>
+      <% } %>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="editModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="modal-header">
+        <h3 id="editModalTitle">Editar Item</h3>
+        <button class="btn btn-ghost btn-sm" type="button" id="closeEditBtn" aria-label="Fechar modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="editModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" id="cancelEditBtn">Cancelar</button>
+        <button class="btn btn-primary" type="button" id="saveEditBtn">
+          <i class="fa-solid fa-floppy-disk"></i> Salvar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "rimuhub",
+  "version": "1.1.0",
+  "type": "module",
+  "main": "server.js",
+  "description": "Hub web em Node.js, Express e EJS com integração a Google Sheets e SheetDB, pronto para deploy na Vercel.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lucastonidev/rimuhub.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/lucastonidev/rimuhub/issues"
+  },
+  "homepage": "https://github.com/lucastonidev/rimuhub#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  }
+}

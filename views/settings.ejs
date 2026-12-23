@@ -1,0 +1,131 @@
+<%- include('./partials/head', { pageCss: 'page/settings.css' }) %>
+<body>
+  <%- include('./partials/sidebar') %>
+  <%- include('./partials/topbar') %>
+
+  <main class="main-content" id="mainContent">
+    <div class="page" id="page-settings">
+      <div class="settings-container">
+        <section class="settings-card">
+          <div class="settings-card-header">
+            <div class="settings-card-icon">
+              <i class="fa-solid fa-table"></i>
+            </div>
+            <div class="settings-card-header-text">
+              <h3>Google Sheets</h3>
+              <p>Conecte a planilha usada para leitura dos itens</p>
+            </div>
+          </div>
+
+          <div class="settings-status disconnected" id="sheetsStatus">
+            <i class="fa-solid fa-circle-xmark"></i> Não configurado
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sheetsUrl">URL ou ID da planilha</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-link input-icon"></i>
+              <input
+                class="form-input"
+                type="text"
+                id="sheetsUrl"
+                placeholder="https://docs.google.com/spreadsheets/d/.../edit"
+                autocomplete="off"
+              >
+            </div>
+            <span class="form-hint">
+              A credencial é armazenada com segurança em um cookie HttpOnly.
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="shareUrlPreview">Link de compartilhamento</label>
+            <div style="display:flex;gap:var(--space-2)">
+              <input
+                class="form-input"
+                type="text"
+                id="shareUrlPreview"
+                placeholder="Salve a planilha para gerar o link"
+                readonly
+                autocomplete="off"
+              >
+              <button class="btn btn-secondary btn-sm" type="button" id="btnCopyShareLink" style="white-space:nowrap">
+                <i class="fa-solid fa-link"></i> Copiar
+              </button>
+            </div>
+            <span class="form-hint">
+              Usa apenas o ID da planilha (<code>?id=...</code>). Sua chave do SheetDB nunca é compartilhada.
+            </span>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="button" id="btnSaveSheetsUrl">
+              <i class="fa-solid fa-floppy-disk"></i> Salvar planilha
+            </button>
+          </div>
+        </section>
+
+        <section class="settings-card">
+          <div class="settings-card-header">
+            <div class="settings-card-icon">
+              <i class="fa-solid fa-key"></i>
+            </div>
+            <div class="settings-card-header-text">
+              <h3>SheetDB</h3>
+              <p>Configure a chave da API para adicionar, editar e excluir itens</p>
+            </div>
+          </div>
+
+          <div class="settings-status disconnected" id="sheetdbStatus">
+            <i class="fa-solid fa-circle-xmark"></i> Não configurado
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sheetdbKey">API Key ou URL do SheetDB</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-shield-halved input-icon"></i>
+              <input
+                class="form-input"
+                type="password"
+                id="sheetdbKey"
+                placeholder="https://sheetdb.io/api/v1/... ou chave"
+                autocomplete="off"
+              >
+            </div>
+            <span class="form-hint">
+              A chave nunca é exposta ao JavaScript do navegador após o envio.
+            </span>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="button" id="btnSaveSheetDBKey">
+              <i class="fa-solid fa-floppy-disk"></i> Salvar chave
+            </button>
+          </div>
+        </section>
+
+        <section class="settings-card">
+          <div class="settings-card-header">
+            <div class="settings-card-icon">
+              <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <div class="settings-card-header-text">
+              <h3>Limpar configurações</h3>
+              <p>Remove os cookies HttpOnly salvos neste navegador</p>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-secondary" type="button" id="btnClearSettings">
+              <i class="fa-solid fa-broom"></i> Limpar cookies salvos
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  </div>
+  </div>
+
+  <script type="module" src="/js/page/settings.js"></script>
+</body>
+</html>
